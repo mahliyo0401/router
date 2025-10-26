@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 
 const Todos = () => {
+    const { count } = useSelector((state) => state.users)
 
   const [todos, setTodos] = useState(null)
   
@@ -23,6 +25,7 @@ const Todos = () => {
   return (
     <>
     <h1>Todos page</h1>
+    <h2>{ count }</h2>
         <div className="container">
         {todos ? 
         <div className="box">

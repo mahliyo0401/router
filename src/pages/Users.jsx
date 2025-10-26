@@ -1,29 +1,27 @@
 import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-
+import { getUsers } from '../store/users/usersSlice'
 
 const Users = () => {
-
-    const [users, setUsers] = useState(null)
-
-    const getUsers = async() => {
-        try {
-            let response = await fetch('https://jsonplaceholder.typicode.com/users')
-            let data = await response.json()
-            setUsers(data)
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
+    
+    
+    const { title, users } = useSelector((state) => state.users)
+    const dispatch = useDispatch()
+    
     useEffect(() => {
-        getUsers()
+        dispatch(getUsers())
     }, [])
+
+
 
   return (
     <>
-    <h1>Users page</h1>
+    <h1>{ title }</h1>
+
+
     <div className="container">
+    
         {users ? 
         <div className="box">
             {users.map((item) => (
